@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Eliminar Aula{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white shadow-sm ring-1 ring-black/5 rounded-lg p-6">
+    <h2 class="text-xl font-semibold text-gray-800">¿Confirmar eliminación de aula {{ aula.codigo }}?</h2>
+    <p class="mt-2 text-sm text-gray-600">Esta acción no se puede deshacer.</p>
+
+    <dl class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div><dt class="text-xs text-gray-500">Nombre</dt><dd class="text-gray-800">{{ aula.nombre }}</dd></div>
+      <div><dt class="text-xs text-gray-500">Edificio</dt><dd class="text-gray-800">{{ aula.edificio }}</dd></div>
+      <div><dt class="text-xs text-gray-500">Piso</dt><dd class="text-gray-800">{{ aula.piso }}</dd></div>
+      <div><dt class="text-xs text-gray-500">Departamento</dt><dd class="text-gray-800">{{ aula.departamento }}</dd></div>
+    </dl>
+
+    <form method="post" class="mt-6 flex gap-2">
+      {% csrf_token %}
+      <button type="submit" class="px-4 py-2 rounded-md bg-rose-600 hover:bg-rose-700 text-white">Eliminar</button>
+      <a href="{% url 'aulas:detalle' aula.pk %}" class="px-4 py-2 rounded-md bg-gray-200 hover:bg-gray-300 text-gray-800">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+

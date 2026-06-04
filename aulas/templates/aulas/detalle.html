@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Detalle de Aula{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+  <h2 class="text-xl font-semibold text-gray-800 mb-4">Detalle de Aula {{ aula.codigo }}</h2>
+  <div class="bg-white shadow-sm ring-1 ring-black/5 rounded-lg divide-y">
+    <div class="px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div><span class="text-xs text-gray-500">Código</span><div class="text-gray-800">{{ aula.codigo }}</div></div>
+      <div><span class="text-xs text-gray-500">Edificio</span><div class="text-gray-800">{{ aula.edificio }}</div></div>
+      <div><span class="text-xs text-gray-500">Nombre</span><div class="text-gray-800">{{ aula.nombre }}</div></div>
+      <div><span class="text-xs text-gray-500">Piso</span><div class="text-gray-800">{{ aula.piso }}</div></div>
+      <div><span class="text-xs text-gray-500">Capacidad</span><div class="text-gray-800">{{ aula.capacidad }}</div></div>
+      <div><span class="text-xs text-gray-500">Tipo</span><div class="text-gray-800">{{ aula.get_tipo_aula_display }}</div></div>
+      <div><span class="text-xs text-gray-500">Estado</span><div class="text-gray-800">{{ aula.get_estado_display }}</div></div>
+      <div><span class="text-xs text-gray-500">Departamento</span><div class="text-gray-800">{{ aula.departamento }}</div></div>
+      <div class="sm:col-span-2"><span class="text-xs text-gray-500">Equipamiento</span><div class="text-gray-800">{{ aula.equipamiento|default:'No informado' }}</div></div>
+      <div class="sm:col-span-2"><span class="text-xs text-gray-500">Fecha de Creación</span><div class="text-gray-800">{{ aula.fecha_creacion }}</div></div>
+    </div>
+  </div>
+  <div class="mt-4 flex gap-2">
+    <a href="{% url 'aulas:editar' aula.pk %}" class="px-4 py-2 rounded-md bg-amber-600 hover:bg-amber-700 text-white">Editar</a>
+    <a href="{% url 'aulas:eliminar' aula.pk %}" class="px-4 py-2 rounded-md bg-rose-600 hover:bg-rose-700 text-white">Eliminar</a>
+    <a href="{% url 'aulas:lista' %}" class="px-4 py-2 rounded-md bg-gray-200 hover:bg-gray-300 text-gray-800">Volver</a>
+  </div>
+</div>
+{% endblock %}
+
+

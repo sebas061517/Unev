@@ -1,0 +1,20 @@
+{% if estado == 'disponible' %}
+  <span class="px-2 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700">{{ label }}</span>
+{% elif estado == 'ocupada' %}
+  <span class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-700">{{ label }}</span>
+{% elif estado == 'mantenimiento' %}
+  <span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-700">{{ label }}</span>
+{% elif estado == 'fuera_servicio' %}
+  <span class="px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-700">{{ label }}</span>
+{% else %}
+  <span class="px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-700">{{ label }}</span>
+{% endif %}
+
+
+
+
+
+
+
+
+

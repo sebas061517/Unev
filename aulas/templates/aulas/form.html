@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">{{ titulo }}</h2>
+    <a href="{% url 'aulas:lista' %}" class="text-gray-600 hover:text-gray-800">
+      <i class="fa-solid fa-arrow-left mr-2"></i>Volver a la lista
+    </a>
+  </div>
+  
+  {% if form.non_field_errors %}
+    <div class="mb-4 p-4 bg-red-50 border border-red-200 rounded-md">
+      <ul class="list-disc list-inside text-sm text-red-700">
+        {% for error in form.non_field_errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  
+  <form method="post" class="bg-white shadow-sm ring-1 ring-black/5 rounded-lg p-6 space-y-6">
+    {% csrf_token %}
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {% for field in form %}
+        <div class="{% if field.name == 'equipamiento' %}md:col-span-2{% endif %}">
+          <label class="block text-sm font-medium text-gray-700 mb-2" for="{{ field.id_for_label }}">
+            {{ field.label }}
+            {% if field.field.required %}
+              <span class="text-red-500">*</span>
+            {% endif %}
+          </label>
+          {{ field }}
+          {% if field.help_text %}
+            <p class="mt-1 text-xs text-gray-500">{{ field.help_text }}</p>
+          {% endif %}
+          {% if field.errors %}
+            <div class="mt-1 text-sm text-red-600 flex items-center">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i>
+              {{ field.errors|first }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    
+    <div class="pt-4 flex items-center gap-3 border-t border-gray-200">
+      <button type="submit" class="inline-flex items-center px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-sm font-medium transition-colors">
+        <i class="fa-solid fa-save mr-2"></i>Guardar
+      </button>
+      <a href="{% url 'aulas:lista' %}" class="inline-flex items-center px-6 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-md text-sm font-medium transition-colors">
+        <i class="fa-solid fa-times mr-2"></i>Cancelar
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,225 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mi sitio{% endblock %}</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="https://kit.fontawesome.com/46a01211d8.js" crossorigin="anonymous"></script>
+</head>
+
+
+
+<body>
+
+    <div class="flex min-h-screen">
+
+        <!--Sidebar-->
+
+        <div class="sidebar bg-[#800700] text-white font-medium w-80 min-h-screen p-6 flex flex-col fixed left-0 top-0 z-50 lg:translate-x-0 -translate-x-full transition-transform duration-300"
+
+            id="sidebar">
+
+            <!--Logo de la UNEV-->
+
+            <div class=" flex justify-center mb-6">
+
+                <img class="bg-white rounded-xl p-3 shadow-lg"
+
+                    src="https://unev.edu.do/wp-content/uploads/2015/03/Logo-UNEV.png" alt="Logo UNEV" width="200"
+
+                    height="100">
+
+            </div>
+
+            <!--Titulo-->
+
+            <h2 class="text-center text-lg font-semibold mb-6 px-2">Sistema De Gestión Académica</h2>
+
+
+
+            <!--Barra divisora-->
+
+            <hr class="border-white/25 mb-8">
+
+
+
+            <!--Barra de Navegacion-->
+
+            <nav class="flex-1">
+
+                <ul class="space-y-2">
+
+                    <li>
+
+                        <a href="" class="sidebar-link flex items-center gap-4 p-3 rounded-lg hover:bg-[#aa8900]">
+
+                            <i class="fa-solid fa-chart-line w-5"></i>
+
+                            <span>Dashboard</span>
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="{% url 'aulas:lista' %}" class="sidebar-link flex items-center gap-4 p-3 rounded-lg hover:bg-[#aa8900] {% if request.path == '/' or '/aulas' in request.path %}bg-[#aa8900]{% endif %}">
+
+                            <i class="fa-solid fa-school w-5"></i>
+
+                            <span>Gestión De Aulas</span>
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="" class="sidebar-link flex items-center gap-4 p-3 rounded-lg hover:bg-[#aa8900]">
+
+                            <i class="fa-solid fa-feather w-5"></i>
+
+                            <span>Asistencia Docente</span>
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="" class="sidebar-link flex items-center gap-4 p-3 rounded-lg hover:bg-[#aa8900]">
+
+                            <i class="fa-solid fa-file-contract w-5"></i>
+
+                            <span>Reportes</span>
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="" class="sidebar-link flex items-center gap-4 p-3 rounded-lg bg-[#aa8900]">
+
+                            <i class="fa-solid fa-users w-5"></i>
+
+                            <span>Gestión Docente</span>
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+
+            <!--Cerrar sesion-->
+
+            <div class="mt-auto pt-6 border-t border-white/25">
+
+                <a href="" class="sidebar-link flex items-center gap-4 p-3 rounded-lg hover:bg-red-700">
+
+                    <i class="fa-solid fa-door-open w-5"></i>
+
+                    <span>Cerrar Sesión</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Botón hamburguesa para móviles -->
+
+        <button
+
+            class="lg:hidden fixed top-5 left-5 z-50 bg-[#800700] text-white p-3 rounded-lg shadow-lg hover:bg-[#aa8900] transition-colors"
+
+            id="menuToggle" aria-label="Abrir menú">
+
+            <i class="fa-solid fa-bars text-xl"></i>
+
+        </button>
+
+
+
+        <!-- Overlay para cerrar sidebar en móviles -->
+
+        <div class="lg:hidden fixed inset-0 bg-black/50 z-40 hidden" id="overlay"></div>
+
+
+
+        <main class="content flex-1 p-4 md:p-6 lg:p-8 lg:ml-80 min-h-screen">
+            {% if messages %}
+              <ul class="messages mb-4">
+                {% for message in messages %}
+                  <li class="{{ message.tags }} p-4 rounded-md mb-2">
+                    {% if message.tags == 'error' %}
+                      <i class="fa-solid fa-circle-exclamation mr-2"></i>
+                    {% elif message.tags == 'success' %}
+                      <i class="fa-solid fa-circle-check mr-2"></i>
+                    {% elif message.tags == 'warning' %}
+                      <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                    {% else %}
+                      <i class="fa-solid fa-circle-info mr-2"></i>
+                    {% endif %}
+                    {{ message }}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            
+            {% block content %}
+
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+<script>
+    // Toggle sidebar en móviles
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+    }
+    
+    if (overlay) {
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+    }
+    
+    // Cerrar mensajes automáticamente después de 5 segundos
+    const messages = document.querySelectorAll('.messages li');
+    messages.forEach(message => {
+        setTimeout(() => {
+            message.style.transition = 'opacity 0.5s';
+            message.style.opacity = '0';
+            setTimeout(() => message.remove(), 500);
+        }, 5000);
+    });
+</script>
+
+</body>
+
+</html>
